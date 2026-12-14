@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>MBTB Install</title>
+    <style>
+      body {
+        background: black;
+        margin: unset;
+        padding: unset;
+      }
+      main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        flex-direction: column;
+      }
+      a#install {
+        font-size: 2.5rem;
+        background-color: hotpink;
+        margin: 0.5rem 0;
+        padding: 1rem;
+        color: black;
+        text-decoration: none;
+      }
+      a#source {
+        font-size: 1rem;
+        color: gray;
+      }
+      @media (prefers-color-scheme: light) {
+        body {
+          background: white;
+        }
+        a#source {
+          color: dodgerblue;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a id="install" href="/make-b23-tv-better.user.js">Install</a>
+      <a id="source" href="https://github.com/BlockG-ws/make-b23-tv-better">Source Code</a>
+    </main>
+  </body>
+</html>
