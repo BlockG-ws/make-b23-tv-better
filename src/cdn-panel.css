@@ -1,0 +1,230 @@
+:host { all: initial; }
+* { box-sizing: border-box; }
+
+.backdrop {
+    --mbtv-accent: var(--bpx-fn-color, var(--brand_blue, #00aeec));
+    --mbtv-on-accent: var(--text-color, #fff);
+
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex; align-items: center; justify-content: center;
+    padding: 12px;
+    font-family: "PingFang SC", HarmonyOS_Regular, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    font-size: 12px;
+    color: #ffffff;
+    animation: bs-fade .12s ease;
+}
+.backdrop[data-mode="popover"] {
+    position: static;
+    inset: auto;
+    background: transparent;
+    padding: 0;
+    display: block;
+    animation: none;
+}
+@keyframes bs-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.panel {
+    position: relative;
+    width: 286px;
+    max-width: calc(100vw - 24px);
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px 0;
+    background: rgba(20, 20, 20, 0.9);
+    border-radius: 2px;
+    color: #ffffff;
+    overflow: hidden;
+}
+.backdrop[data-mode="popover"] .panel { max-height: 440px; }
+
+.close {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 22px;
+    cursor: pointer;
+}
+.close:hover { color: #ffffff; }
+.backdrop[data-mode="popover"] .close { display: none; }
+
+.scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-right: -12px;
+    padding-right: 12px;
+}
+.scroll::-webkit-scrollbar { width: 4px; }
+.scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 2px; }
+
+.status { margin-bottom: 12px; }
+.status-title { font-size: 12px; line-height: 16px; }
+.status-title b { font-weight: 400; color: rgba(255, 255, 255, 0.6); }
+.status-desc { margin-top: 2px; font-size: 12px; line-height: 16px; color: rgba(255, 255, 255, 0.6); }
+.status-sub { margin-top: 2px; font-size: 11px; line-height: 15px; color: rgba(255, 255, 255, 0.4); }
+
+.diag {
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 12px;
+    line-height: 17px;
+}
+.diag-title { color: #ffffff; }
+.diag.warn .diag-title { color: #ffb027; }
+.diag.alert .diag-title { color: #ff6699; }
+.diag-desc { margin-top: 2px; color: rgba(255, 255, 255, 0.6); }
+.diag-desc code { font-size: 11px; }
+.diag-actions { display: flex; gap: 12px; margin-top: 6px; }
+.diag-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--mbtv-accent);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+.diag-btn:hover { opacity: .8; }
+
+.sec { margin-bottom: 12px; }
+.sec-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 16px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    line-height: 16px;
+}
+.sec-actions { display: flex; align-items: center; gap: 10px; }
+.link-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--mbtv-accent);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+.link-btn:hover { opacity: .8; }
+.sec-note { color: rgba(255, 255, 255, 0.4); font-size: 11px; }
+
+.group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.opt {
+    min-height: 38px;
+    padding: 4px 6px;
+    border: none;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    transition: background-color .12s;
+}
+.opt:hover { background: rgba(255, 255, 255, 0.38); }
+.opt.selected { background: var(--mbtv-accent); color: var(--mbtv-on-accent); }
+.opt.compact { min-height: 25px; padding: 2px 6px; }
+.opt-name {
+    max-width: 100%;
+    line-height: 15px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.opt-meta {
+    max-width: 100%;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 10px;
+    line-height: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.opt.selected .opt-meta { color: var(--mbtv-on-accent); opacity: .8; }
+.opt.error .opt-meta { color: #ff6699; }
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 0 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.foot-actions { display: flex; align-items: center; gap: 10px; }
+.btn-subtle {
+    padding: 4px 2px;
+    border: none;
+    background: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+.btn-subtle:hover { color: #ffffff; }
+.btn-apply {
+    height: 25px;
+    padding: 2px 12px;
+    border: none;
+    border-radius: 2px;
+    background: var(--mbtv-accent);
+    color: var(--mbtv-on-accent);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+.btn-apply:hover { filter: brightness(1.08); }
+.btn-apply:disabled {
+    background: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.5);
+    cursor: default;
+    filter: none;
+}
+
+/* ---- 复用播放器原生「更多播放设置」右侧页 ---- */
+.backdrop[data-mode="native"] {
+    position: static;
+    inset: auto;
+    background: none;
+    padding: 0;
+    display: block;
+    animation: none;
+    color: #ffffff;
+}
+
+.backdrop[data-mode="native"] .panel {
+    width: 100%;
+    max-width: none;
+    max-height: var(--mbtv-native-max-height, min(440px, calc(100vh - 160px)));
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    overflow: hidden;
+    animation: none;
+}
+
+.backdrop[data-mode="native"] .close { display: none; }
+.backdrop[data-mode="native"] .footer { padding-bottom: 0; }
