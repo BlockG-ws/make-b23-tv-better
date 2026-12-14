@@ -12,6 +12,8 @@ export default defineConfig({
         version: '0.1.0',
         description: 'B 站体验优化',
         match: ['https://*.bilibili.com/*'],
+        downloadURL: 'https://blockg-ws.github.io/make-b23-tv-better/make-b23-tv-better.user.js',
+        updateURL: 'https://blockg-ws.github.io/make-b23-tv-better/make-b23-tv-better.meta.js',
         'run-at': 'document-start',
         grant: [
           'unsafeWindow',
@@ -21,6 +23,9 @@ export default defineConfig({
           'GM_setValue',
           'GM_registerMenuCommand',
         ],
+      },
+      build: {
+        metaFileName: true,
       },
     }),
   ],
